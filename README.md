@@ -1,4 +1,4 @@
-# UO Wildlands – Custom Scripts
+# Feng's ServUO Custom Scripts
 
 **Custom file modifications for ServUO Ultima Online servers.**
 
