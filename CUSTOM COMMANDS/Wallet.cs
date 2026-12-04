@@ -48,13 +48,14 @@ namespace Server.Gumps
             double cubPoints = PointsSystem.CleanUpBritannia.GetPoints(from);
 
             AddPage(0);
-            
-            // Dark Stone Background + Alpha
-            AddBackground(0, 0, 400, 260, 9270); 
-            AddAlphaRegion(10, 10, 380, 240);
 
-            // HEADER: Yellow, Caps, Centered
-            AddHtml(10, 25, 380, 25, "<CENTER><BASEFONT COLOR=#FFD700>ACCOUNT WALLET</BASEFONT></CENTER>", false, false);
+			// Dark Stone Background + Alpha
+			AddBackground(0, 0, 400, 260, 9200);
+			AddImageTiled(10, 10, 380, 240, 2624);
+			AddAlphaRegion(10, 10, 380, 240);
+
+			// HEADER: Yellow, Caps, Centered
+			AddHtml(10, 25, 380, 25, "<CENTER><BASEFONT COLOR=#FFD700>ACCOUNT WALLET</BASEFONT></CENTER>", false, false);
             AddImageTiled(20, 50, 360, 2, 96);
 
             // --- ACCOUNT GOLD ---

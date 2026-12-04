@@ -168,9 +168,9 @@ namespace Server.Mobiles
 
         public override void OnStatsQuery(Mobile from)
         {
-            if (from.Map == Map && Utility.InUpdateRange(this, from) && from.CanSee(this))
+            if (from.Map == Map && from.InUpdateRange(this) && from.CanSee(this))
             {
-                from.Send(new MobileStatusCompact(false, this));
+                //from.Send(new MobileStatusCompact(false, this));
 
                 if (Map != null)
                 {

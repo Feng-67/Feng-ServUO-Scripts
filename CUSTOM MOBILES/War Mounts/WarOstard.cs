@@ -173,18 +173,15 @@ namespace Server.Mobiles
 
         public override double GetControlChance(Mobile m, bool useBaseSkill)
         {
-            if (PetTrainingHelper.Enabled)
-            {
-                var profile = PetTrainingHelper.GetAbilityProfile(this);
+			var profile = PetTrainingHelper.GetAbilityProfile(this);
 
-                if (profile != null && profile.HasCustomized())
-                {
-                    return base.GetControlChance(m, useBaseSkill);
-                }
-            }
+			if (profile != null && profile.HasCustomized())
+			{
+				return base.GetControlChance(m, useBaseSkill);
+			}
 
-            return 1.0;
-        }
+			return 1.0;
+		}
 
         public override bool ReacquireOnMovement { get { return true; } }
 

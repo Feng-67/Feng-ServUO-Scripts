@@ -57,29 +57,16 @@ namespace Server.Items
             }
         }
 
-        // Restrict what can be placed inside to melee weapons only
-        public override bool CheckHold(Mobile m, Item item, bool message, bool checkItems, int plusItems, int plusWeight)
-        {
-            if (!(item is BaseWeapon))
-            {
-                if (message)
-                    m.SendMessage("You can only place melee weapons in a weapon strap.");
+		public override bool OnDragDrop(Mobile from, Item dropped)
+		{
+			if (dropped is BaseWeapon && !(dropped is BaseRanged))
+				return base.OnDragDrop(from, dropped);
 
-                return false;
-            }
+			from.SendMessage("You can only place melee weapons in a weapon strap.");
+			return false;
+		}
 
-            if (item is BaseRanged)
-            {
-                if (message)
-                    m.SendMessage("Ranged weapons do not belong in a weapon strap.");
-
-                return false;
-            }
-
-            return base.CheckHold(m, item, message, checkItems, plusItems, plusWeight);
-        }
-
-        public override void OnDoubleClick(Mobile from)
+		public override void OnDoubleClick(Mobile from)
         {
             if (from == null || !from.Alive)
                 return;

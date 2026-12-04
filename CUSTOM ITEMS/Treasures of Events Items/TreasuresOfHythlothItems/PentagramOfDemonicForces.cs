@@ -18,8 +18,8 @@ namespace Server.Items
 
         public override void OnDoubleClick(Mobile m)
         {
-            if (!InRange(m, 2))
-            {
+			if (!m.InRange(GetWorldLocation(), 2))
+			{
                 m.SendLocalizedMessage(500295);
                 return;
             }

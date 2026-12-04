@@ -24,7 +24,7 @@ namespace Server.Mobiles
 
 
         [Constructable]
-        public GreatDane(string name) : base(name, 0xE2, 0x3EA0, AIType.AI_Animal, FightMode.Aggressor, 10, 1, 0.2, 0.4)
+        public GreatDane(string name) : base(name, 0xE2, 0x3EA0, AIType.AI_Melee, FightMode.Aggressor, 10, 1, 0.2, 0.4)
         {
             int random = Utility.Random(4);
 

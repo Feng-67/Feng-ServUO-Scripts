@@ -41,20 +41,7 @@ namespace Server.Items
             }
         }
 
-        // Ensures only instruments can be held (via targeting or other methods)
-        public override bool CheckHold(Mobile m, Item item, bool message, bool checkItems, int plusItems, int plusWeight)
-        {
-            if (item is BaseInstrument)
-            {
-                return base.CheckHold(m, item, message, checkItems, plusItems, plusWeight);
-            }
-            
-            if (message)
-                m.SendMessage("This case can only hold musical instruments.");
-                
-            return false;
-        }
-
+        
         // Logic for the 50% Weight Reduction
         public override void UpdateTotal(Item abrownItem, TotalType type, int delta)
         {

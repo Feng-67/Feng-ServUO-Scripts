@@ -247,8 +247,8 @@ case 11:
                 }
                 else
                 {
-                    Target.Cancel(m);
-                }
+					m.Target = null;
+				}
             }
         }
 

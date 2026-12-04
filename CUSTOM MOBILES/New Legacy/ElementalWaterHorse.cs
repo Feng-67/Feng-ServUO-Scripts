@@ -19,7 +19,7 @@ namespace Server.Mobiles
         }
 
         [Constructable]
-        public ElementalWaterHorse(string name) : base(name, 1656, 16097, AIType.AI_Animal, FightMode.Aggressor, 10, 1, 0.2, 0.4)
+        public ElementalWaterHorse(string name) : base(name, 1656, 16097, AIType.AI_Melee, FightMode.Aggressor, 10, 1, 0.2, 0.4)
         {
             // 1656 is the BodyValue, 16097 is the MountID
             BaseSoundID = 0xA8;

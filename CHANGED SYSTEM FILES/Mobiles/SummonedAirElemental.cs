@@ -50,12 +50,13 @@ namespace Server.Mobiles
 	        this.IsBonded = true;
         }
 
-        public override bool CheckBondingOnDeath()
-        {
-            return false;
-        }
+		public override bool OnBeforeDeath()
+		{
+			this.IsBonded = false;
+			return base.OnBeforeDeath();
+		}
 
-        public SummonedAirElemental(Serial serial)
+		public SummonedAirElemental(Serial serial)
             : base(serial)
         {
         }

@@ -211,11 +211,11 @@ namespace Server.Mobiles
                     if ((profile.MagicalAbility & abil) != 0)
                     {
                         var loc = PetTrainingHelper.GetLocalization(abil);
-                        string displayName = (loc != null && loc.Length > 0 && loc[0] != null && !string.IsNullOrEmpty(loc[0].String))
-                            ? loc[0].String
-                            : FormatAbilityName(abil.ToString());
+						string displayName = (loc != null && loc.Length > 0 && !string.IsNullOrEmpty(loc[0].String))
+							? loc[0].String
+							: FormatAbilityName(abil.ToString());
 
-                        AddHtml(c2X, moveY += 18, 250, 18, String.Format("<CENTER><BASEFONT COLOR=#FFFFFF>{0}</BASEFONT></CENTER>", displayName), false, false);
+						AddHtml(c2X, moveY += 18, 250, 18, String.Format("<CENTER><BASEFONT COLOR=#FFFFFF>{0}</BASEFONT></CENTER>", displayName), false, false);
                     }
                 }
             }
@@ -228,12 +228,12 @@ namespace Server.Mobiles
                     if (displayedAbils.Contains(typeKey)) continue;
                     if (typeKey == "ColossalRage" || typeKey == "Heal") continue;
                     var loc = PetTrainingHelper.GetLocalization(abil);
-                    string displayName = (loc != null && loc.Length > 0 && loc[0] != null && !string.IsNullOrEmpty(loc[0].String))
-                        ? loc[0].String
-                        : FormatAbilityName(typeKey);
+					string displayName = (loc != null && loc.Length > 0 && !string.IsNullOrEmpty(loc[0].String))
+						? loc[0].String
+						: FormatAbilityName(typeKey);
 
-                    // This now starts exactly 1 line (18px) below the "Special Abilities" header
-                    AddHtml(c2X, moveY += 18, 250, 18, String.Format("<CENTER><BASEFONT COLOR=#FFFFFF>{0}</BASEFONT></CENTER>", displayName), false, false);
+					// This now starts exactly 1 line (18px) below the "Special Abilities" header
+					AddHtml(c2X, moveY += 18, 250, 18, String.Format("<CENTER><BASEFONT COLOR=#FFFFFF>{0}</BASEFONT></CENTER>", displayName), false, false);
                     displayedAbils.Add(typeKey);
                 }
             }
@@ -275,11 +275,11 @@ namespace Server.Mobiles
                     if (displayedAbils.Contains(typeKey)) continue;
 
                     var loc = PetTrainingHelper.GetLocalization(abil);
-                    string displayName = (loc != null && loc.Length > 0 && loc[0] != null && !string.IsNullOrEmpty(loc[0].String))
-                        ? loc[0].String
-                        : FormatAbilityName(typeKey);
+					string displayName = (loc != null && loc.Length > 0 && !string.IsNullOrEmpty(loc[0].String))
+						? loc[0].String
+						: FormatAbilityName(typeKey);
 
-                    AddHtml(c2X, moveY += 18, 250, 18, String.Format("<CENTER><BASEFONT COLOR=#FFFFFF>{0}</BASEFONT></CENTER>", displayName), false, false);
+					AddHtml(c2X, moveY += 18, 250, 18, String.Format("<CENTER><BASEFONT COLOR=#FFFFFF>{0}</BASEFONT></CENTER>", displayName), false, false);
                     displayedAbils.Add(typeKey);
                 }
             }

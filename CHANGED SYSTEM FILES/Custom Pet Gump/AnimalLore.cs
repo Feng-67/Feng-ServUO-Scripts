@@ -15,17 +15,17 @@ namespace Server.SkillHandlers
 
         public static TimeSpan OnUse(Mobile m)
         {
-            if (PetTrainingHelper.Enabled && m.HasGump(typeof(DashboardAnimalLoreGump)))
-            {
-                m.SendLocalizedMessage(500118); // You must wait a few moments to use another skill.
-            }
-            else
-            {
-                m.Target = new InternalTarget();
-                m.SendLocalizedMessage(500328); // What animal should I look at?
-            }
+			if (m.HasGump(typeof(DashboardAnimalLoreGump)))
+			{
+				m.SendLocalizedMessage(500118); // You must wait a few moments to use another skill.
+			}
+			else
+			{
+				m.Target = new InternalTarget();
+				m.SendLocalizedMessage(500328); // What animal should I look at?
+			}
 
-            return TimeSpan.FromSeconds(1.0);
+			return TimeSpan.FromSeconds(1.0);
         }
 
         private class InternalTarget : Target
@@ -34,18 +34,18 @@ namespace Server.SkillHandlers
 			{
                 from.CheckTargetSkill(SkillName.AnimalLore, c, 0.0, 120.0);
 
-                if (PetTrainingHelper.Enabled && from is PlayerMobile)
-                {
-                    Timer.DelayCall(TimeSpan.FromSeconds(1), () =>
-                        {
-                            BaseGump.SendGump(new DashboardAnimalLoreGump((PlayerMobile)from, c));
-                        });
-                }
-                else
-                {
-                    from.CloseGump(typeof(AnimalLoreGump));
-                    from.SendGump(new AnimalLoreGump(c));
-                }
+				if (from is PlayerMobile)
+				{
+					Timer.DelayCall(TimeSpan.FromSeconds(1), () =>
+					{
+						BaseGump.SendGump(new DashboardAnimalLoreGump((PlayerMobile)from, c));
+					});
+				}
+				else
+				{
+					from.CloseGump(typeof(AnimalLoreGump));
+					from.SendGump(new AnimalLoreGump(c));
+				}
 			}
 
 			private static void Check(Mobile from, BaseCreature c, double min)

@@ -64,17 +64,7 @@ namespace Server.Items
             from.SendMessage("This strap is only designed to hold spellbooks.");
             return false;
         }
-
-        public override bool CheckHold(Mobile m, Item item, bool message, bool checkItems, int plusItems, int plusWeight)
-        {
-            if (item is Spellbook)
-                return base.CheckHold(m, item, message, checkItems, plusItems, plusWeight);
-            
-            if (message)
-                m.SendMessage("This strap can only hold spellbooks.");
-                
-            return false;
-        }
+		        
 
         // FORCE CALCULATED WEIGHT TO 0
         public override int GetTotal(TotalType type)

@@ -17,7 +17,7 @@ namespace Server.Mobiles
 
         [Constructable]
         public PolarBear()
-            : base("a polar bear", 213, 0x3EC5, AIType.AI_Animal, FightMode.Aggressor, 10, 1, 0.2, 0.4)
+            : base("a polar bear", 213, 0x3EC5, AIType.AI_Melee, FightMode.Aggressor, 10, 1, 0.2, 0.4)
         {
             this.BaseSoundID = 0xA3;
 

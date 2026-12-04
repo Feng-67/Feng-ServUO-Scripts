@@ -342,10 +342,10 @@ namespace Server.Mobiles
                 {
                     var loc = PetTrainingHelper.GetLocalization(o);
 
-                    if (loc[0] == null)
-                        continue;
+					if (loc[0].Number <= 0 && loc[0].String == null)
+						continue;
 
-                    if (loc[0].Number > 0)
+					if (loc[0].Number > 0)
                     {
                         AddHtmlLocalized(53, y, 180, 18, loc[0].Number, _Label, false, false);
                     }
@@ -354,10 +354,10 @@ namespace Server.Mobiles
                         AddHtml(53, y, 180, 18, loc[0].String, false, false);
                     }
 
-                    if (loc[1] != null && loc[1].Number > 0)
-                    {
-                        AddTooltip(loc[1]);
-                    }
+					if (loc[1].Number > 0)
+					{
+						AddTooltip(loc[1].Number);
+					}
 
                     y += 18;
                 }                
@@ -395,24 +395,17 @@ namespace Server.Mobiles
                             var loc = PetTrainingHelper.GetLocalization(profile.Advancements[i]);
                             bool skill = profile.Advancements[i] is SkillName; // ? "#228B22" : "#FF4500";
 
-                            if (loc[0] != null)
-                            {
-                                if (loc[0].Number > 0)
-                                {
-                                    AddHtmlLocalized(53, y, 180, 18, loc[0], C32216(skill ? 0x008000 : 0xFF4500), false, false);
+							if (loc[0].Number > 0)
+							{
+								AddHtmlLocalized(53, y, 180, 18, loc[0].Number, C32216(skill ? 0x008000 : 0xFF4500), false, false);
+								
+							}
+							else if (loc[0].String != null)
+							{
+								AddHtml(53, y, 180, 18, Color(skill ? "#008000" : "#FF4500", loc[0].String), false, false);
+							}
 
-                                    if (skill)
-                                    {
-                                        AddHtml(180, y, 75, 18, String.Format("<div align=right>{0:F1}</div>", Creature.Skills[(SkillName)profile.Advancements[i]].Cap), false, false);
-                                    }
-                                }
-                                else if (loc[0].String != null)
-                                {
-                                    AddHtml(53, y, 180, 18, Color(skill ? "#008000" : "#FF4500", loc[0]), false, false);
-                                }
-                            }
-
-                            AddTooltip(PetTrainingHelper.GetCategoryLocalization(profile.Advancements[i]));
+							AddTooltip(PetTrainingHelper.GetCategoryLocalization(profile.Advancements[i]));
 
                             y += 18;
                         }
@@ -1791,19 +1784,16 @@ namespace Server.Mobiles
                 
                 var loc = PetTrainingHelper.GetLocalization(entry.TrainPoint);
 
-                if (loc[0] != null)
-                {
-                    if (loc[0].Number > 0)
-                    {
-                        AddHtmlLocalized(260, y, 200, 18, loc[0], false, false);
-                    }
-                    else if (loc[0].String != null)
-                    {
-                        AddHtml(260, y, 200, 18, loc[0].String, false, false);
-                    }
-                }
+				if (loc[0].Number > 0)
+				{
+					AddHtmlLocalized(260, y, 200, 18, loc[0].Number, false, false);
+				}
+				else if (loc[0].String != null)
+				{
+					AddHtml(260, y, 200, 18, loc[0].String, false, false);
+				}
 
-                var value = entry.TrainPoint is SkillName ? entry.Value + 1000 : entry.Value;
+				var value = entry.TrainPoint is SkillName ? entry.Value + 1000 : entry.Value;
 
                 AddLabel(460, y, entry.Value == 0 ? 0x27 : 0, value.ToString());
                 AddLabel(510, y, entry.Cost == 0 ? 0x27 : 0, String.Format("-{0}", entry.Cost));

@@ -41,7 +41,7 @@ namespace Server.Gumps
 {
     // Admin Commands
     "props", "dupe", "delete", "unhide", "tele", "skills", "area remove", "kill", "move", "save", "townhouses",
-    "set movable false", "set movable true", "addsovs 1000", "addsovs -1000", "AdminBank 2000000000", "AdminBank -2000000000",
+    "set movable false", "set movable true", "addsovs 1000", "addsovs -1000", "AdminBank 2000000", "AdminBank -2000000",
         
     // Player Commands
     "wallet", "mystats", "chathistory", "chattoggle", "myhouses", "where", "emote", "gethue", "time"
@@ -52,10 +52,12 @@ namespace Server.Gumps
             from.CloseGump(typeof(MyCommandsGump));
 
             AddPage(0);
-            AddBackground(0, 0, Width, Height, 9270);
+			AddBackground(0, 0, Width, Height, 9200);
+			AddImageTiled(10, 10, Width - 20, Height - 20, 2624);
+			AddAlphaRegion(10, 10, Width - 20, Height - 20);
 
-            // HEADER: Gold (#FFD700), Caps, Centered - Styled like Wallet Gump
-            AddHtml(0, 25, Width, 25, "<CENTER><BASEFONT COLOR=#FFD700>COMMAND MENU</BASEFONT></CENTER>", false, false);
+			// HEADER: Gold (#FFD700), Caps, Centered - Styled like Wallet Gump
+			AddHtml(0, 25, Width, 25, "<CENTER><BASEFONT COLOR=#FFD700>COMMAND MENU</BASEFONT></CENTER>", false, false);
             AddImageTiled(20, 50, Width - 40, 2, 96);
 
             int y = 70; // Only declare 'int' here once!

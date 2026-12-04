@@ -46,8 +46,8 @@ namespace Server.Items
             return false;
         }
 
-        public override void OnRemoved(object parent)
-        {
+		public override void OnRemoved(IEntity parent)
+		{
             base.OnRemoved(parent);
 
             if (m_SkillMod != null)

@@ -142,8 +142,8 @@ namespace Server.Items
             {
                 int count = reader.ReadInt();
                 for (int i = 0; i < count; i++)
-                    m_ProcessedDeeds.Add(reader.ReadInt());
-            }
+					m_ProcessedDeeds.Add(reader.ReadSerial());
+			}
         }
     }
 }

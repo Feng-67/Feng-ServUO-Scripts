@@ -219,9 +219,13 @@ namespace Server.Gumps
         public object FindMyHouseName(BaseHouse house)
         {
             int multiID = house.ItemID & 0x3FFF;
-            HousePlacementEntry[][] allEntries = { HousePlacementEntry.ClassicHouses, HousePlacementEntry.TwoStoryFoundations, HousePlacementEntry.ThreeStoryFoundations };
+			HousePlacementEntry[][] allEntries = {
+				HousePlacementEntry.PreBuiltHouses,  //Classic Houses
+				HousePlacementEntry.TwoStoryFoundations,
+				HousePlacementEntry.ThreeStoryFoundations
+			};
 
-            foreach (var entries in allEntries)
+			foreach (var entries in allEntries)
             {
                 for (int i = 0; i < entries.Length; ++i)
                     if (entries[i].MultiID == multiID) return entries[i].Description;

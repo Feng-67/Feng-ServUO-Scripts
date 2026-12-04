@@ -636,14 +636,14 @@ namespace Server.Engines.UOStore
                 return;
             }
 
-            if (!Enabled || (Configuration.Expansion != Expansion.None && Core.Expansion < Configuration.Expansion))
-            {
-                // The promo code redemption system is currently unavailable. Please try again later.
-                user.SendLocalizedMessage(1062904);
-                return;
-            }
+			if (!Enabled)
+			{
+				// The promo code redemption system is currently unavailable. Please try again later.
+				user.SendLocalizedMessage(1062904);
+				return;
+			}
 
-            if (Configuration.CurrencyImpl == CurrencyType.None)
+			if (Configuration.CurrencyImpl == CurrencyType.None)
             {
                 // The promo code redemption system is currently unavailable. Please try again later.
                 user.SendLocalizedMessage(1062904);
@@ -869,12 +869,12 @@ namespace Server.Engines.UOStore
                     {
                         if (m.Backpack != null && m.Alive && m.Backpack.TryDropItem(m, item, false))
                         {
-                            if (item is IPromotionalToken && ((IPromotionalToken)item).ItemName != null)
-                            {
-                                // A token has been placed in your backpack. Double-click it to redeem your ~1_PROMO~.
-                                m.SendLocalizedMessage(1075248, ((IPromotionalToken)item).ItemName.ToString());
-                            }
-                            else if (item.LabelNumber > 0 || item.Name != null)
+							if (item is IPromotionalToken token && (token.ItemName.Number > 0 || token.ItemName.String != null))
+							{
+								// A token has been placed in your backpack. Double-click it to redeem your ~1_PROMO~.
+								m.SendLocalizedMessage(1075248, token.ItemName.ToString());
+							}
+							else if (item.LabelNumber > 0 || item.Name != null)
                             {
                                 var name = item.LabelNumber > 0 ? ("#" + item.LabelNumber) : item.Name;
 
@@ -1067,8 +1067,8 @@ namespace Server.Engines.UOStore
                                 {
                                     op.WriteLine("Bad Constructor: {0}", entry.Key.ItemType.Name);
 
-                                    Utility.WriteConsoleColor(ConsoleColor.Red, "[Ultima Store]: Bad Constructor: {0}", entry.Key.ItemType.Name);
-                                }
+									Console.WriteLine("[Ultima Store]: Bad Constructor: {0}", entry.Key.ItemType.Name);
+								}
                             }
                             catch
                             { }

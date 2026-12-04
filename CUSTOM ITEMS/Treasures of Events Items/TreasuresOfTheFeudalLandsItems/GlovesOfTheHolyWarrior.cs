@@ -50,16 +50,16 @@ namespace Server.Items
             return base.OnEquip(from);
         }
 
-        public override void OnRemoved( object parent )
-		{
-            if(m_NecroMod != null)
-            {
-                m_NecroMod.Remove();
-                m_NecroMod = null;
-            }
-            base.OnRemoved(parent);
-            return;
-        }
+        //public override void OnRemoved( object parent )
+		//{
+        //    if(m_NecroMod != null)
+        //    {
+        //        m_NecroMod.Remove();
+        //        m_NecroMod = null;
+        //    }
+        //    base.OnRemoved(parent);
+        //    return;
+        //}
 
         public override void AddWeightProperty(ObjectPropertyList list)
         {

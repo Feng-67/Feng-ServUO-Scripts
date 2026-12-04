@@ -191,11 +191,7 @@ namespace Server.Items
                 else if (SpellHelper.RestrictRedTravel && User.Murderer)
                 {
                     User.SendLocalizedMessage(1019004); // You are not allowed to travel there.
-                }
-                else if (Factions.Sigil.ExistsOn(User))
-                {
-                    User.SendLocalizedMessage(1019004); // You are not allowed to travel there.
-                }
+                }				
                 else if (User.Criminal)
                 {
                     User.SendLocalizedMessage(1005561, "", 0x22); // Thou'rt a criminal and cannot escape so easily.

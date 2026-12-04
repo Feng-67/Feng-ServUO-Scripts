@@ -39,8 +39,8 @@ namespace Server.Items
     public class GargishGeneralLethesEpaulettes : BaseOuterTorso
     {
         public override bool IsArtifact => true;
-        public override bool CanBeWornByGargoyles => true;
-        public override Race RequiredRace => Race.Gargoyle;
+        //public override bool CanBeWornByGargoyles => true;
+        //public override Race RequiredRace => Race.Gargoyle;
 
         [Constructable]
         public GargishGeneralLethesEpaulettes()

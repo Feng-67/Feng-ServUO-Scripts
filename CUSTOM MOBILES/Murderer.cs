@@ -59,7 +59,7 @@ namespace Server.Mobiles
         public Murderer() : base(AIType.AI_Melee, FightMode.Closest, 10, 1, 0.2, 0.4)
         {
             SpeechHue = Utility.RandomDyedHue();
-            Hue = Utility.RandomSkinHue();
+            //Hue = Utility.RandomSkinHue();
 
             if (this.Female = Utility.RandomBool())
             {

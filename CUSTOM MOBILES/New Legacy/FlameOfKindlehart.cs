@@ -14,7 +14,7 @@ namespace Server.Mobiles
     public class FlameOfKindlehart : BaseMount
     {
         [Constructable]
-        public FlameOfKindlehart() : base("Flame of Kindlehart", 1653, 16096, AIType.AI_Animal, FightMode.Aggressor, 10, 1, 0.2, 0.4)
+        public FlameOfKindlehart() : base("Flame of Kindlehart", 1653, 16096, AIType.AI_Melee, FightMode.Aggressor, 10, 1, 0.2, 0.4)
         {
             // BodyValue: 1653 | MountID: 16096 — preserved from original
 

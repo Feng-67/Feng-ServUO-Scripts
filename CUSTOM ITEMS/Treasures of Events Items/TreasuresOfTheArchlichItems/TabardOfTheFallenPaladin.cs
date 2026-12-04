@@ -5,7 +5,7 @@ namespace Server.Items
 	public class TabardOfTheFallenPaladin : BaseOuterTorso
 	{
 		public override string DefaultName => "Tabard of the Fallen Paladin";
-		public override bool CanBeWornByGargoyles => true;
+		//public override bool CanBeWornByGargoyles => true;
 		public override double DefaultWeight => 3.0;
 
 		[Constructable]

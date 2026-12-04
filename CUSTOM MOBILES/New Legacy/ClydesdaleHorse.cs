@@ -24,7 +24,7 @@ namespace Server.Mobiles
         }
 
         [Constructable]
-        public ClydesdaleHorse(string name) : base(name, 1651, 16094, AIType.AI_Animal, FightMode.Aggressor, 10, 1, 0.2, 0.4)
+        public ClydesdaleHorse(string name) : base(name, 1651, 16094, AIType.AI_Melee, FightMode.Aggressor, 10, 1, 0.2, 0.4)
         {
             // BodyValue: 1651 | MountID: 16094 — preserved from original
             BaseSoundID = 0xA8;

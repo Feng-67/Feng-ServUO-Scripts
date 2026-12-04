@@ -19,7 +19,7 @@ namespace Server.Mobiles
         }
 
         [Constructable]
-        public ElementalFireHorse(string name) : base(name, 1653, 16096, AIType.AI_Animal, FightMode.Aggressor, 10, 1, 0.2, 0.4)
+        public ElementalFireHorse(string name) : base(name, 1653, 16096, AIType.AI_Melee, FightMode.Aggressor, 10, 1, 0.2, 0.4)
         {
             // 1653 is the BodyValue, 16096 is the MountID
             BaseSoundID = 0xA8; // Standard horse sound

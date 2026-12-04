@@ -19,7 +19,7 @@ namespace Server.Mobiles
         }
 
         [Constructable]
-        public SpritelightForager(string name) : base(name, 1652, 16095, AIType.AI_Animal, FightMode.Aggressor, 10, 1, 0.2, 0.4)
+        public SpritelightForager(string name) : base(name, 1652, 16095, AIType.AI_Melee, FightMode.Aggressor, 10, 1, 0.2, 0.4)
         {
             // 1652 is the BodyValue, 16095 is the MountID
             BaseSoundID = 0xA8;

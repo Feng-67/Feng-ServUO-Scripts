@@ -6,7 +6,7 @@ namespace Server.Items
 	{
 		public override bool IsArtifact { get { return true; } }
 
-        public override Race RequiredRace { get { return null; } }
+        //public override Race RequiredRace { get { return null; } }
 
         [Constructable]
         public StitchersMittens()

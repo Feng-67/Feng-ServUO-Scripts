@@ -65,10 +65,9 @@ namespace Server.Mobiles
 
             if (Core.ML && Utility.RandomDouble() < .33)
                 PackItem(Engines.Plants.Seed.RandomPeculiarSeed(1));
+				AddLoot(LootPack.BodyPartsAndBones);
 
-            PackBodyPartOrBones();
-
-            Tamable = true;
+			Tamable = true;
             ControlSlots = 3;
             MinTameSkill = 96.0;
 

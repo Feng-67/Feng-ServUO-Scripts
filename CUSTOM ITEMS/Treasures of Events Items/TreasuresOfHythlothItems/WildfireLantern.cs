@@ -37,11 +37,11 @@ namespace Server.Items
 			return base.OnEquip( from );
 		}
 
-		public override void OnRemoved( object parent )
-		{
-			this.ItemID = 0xA76A;
-			base.OnRemoved( parent );
-		}
+		//public override void OnRemoved( object parent )
+		//{
+		//	this.ItemID = 0xA76A;
+		//	base.OnRemoved( parent );
+		//}
 
 		public override void OnDoubleClick( Mobile from )
 		{
