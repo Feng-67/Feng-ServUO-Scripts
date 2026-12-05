@@ -25,18 +25,23 @@ namespace Server.Engines.CityLoyalty
             City.Stone = this;
 		}
 
-        public override void OnDoubleClick(Mobile from)
-        {
-            if (CityLoyaltySystem.Enabled && CityLoyaltySystem.IsSetup() && from is PlayerMobile && from.InRange(from.Location, 3))
-            {
-                if (from is PlayerMobile && City != null && City.IsCitizen(from))
-                    BaseGump.SendGump(new CityStoneGump(from as PlayerMobile, City));
-                else
-                    from.SendLocalizedMessage(1153888); // Only Citizens of this City may use the Election Stone. 
-            }
-        }
+		public override void OnDoubleClick(Mobile from)
+		{
+			if (CityLoyaltySystem.Enabled && CityLoyaltySystem.IsSetup() && from is PlayerMobile && from.InRange(from.Location, 3))
+			{
+				if (City != null && City.IsCitizen(from))
+				{
+					
+					from.SendMessage("Pledge loyalty to the city and benefit from Trade Deals.");
+				}
+				else
+				{
+					from.SendLocalizedMessage(1153888); // Only Citizens of this City may use the Election Stone. 
+				}
+			}
+		}
 
-        public override void AddNameProperty(ObjectPropertyList list)
+		public override void AddNameProperty(ObjectPropertyList list)
         {
             if(City != null)
                 list.Add(1153887, String.Format("#{0}", CityLoyaltySystem.GetCityLocalization(City.City)));
@@ -72,7 +77,7 @@ namespace Server.Engines.CityLoyalty
                 return;
             }
 
-            list.Add(new SimpleContextMenuEntry(from, 1154018, m => // Grant Citizen Title
+            /*list.Add(new SimpleContextMenuEntry(from, 1154018, m => // Grant Citizen Title
                 {
                     if(City.IsGovernor(m))
                     {
@@ -94,7 +99,7 @@ namespace Server.Engines.CityLoyalty
                                     mob.SendLocalizedMessage(1154028); // You can only bestow a title on a player!
                             });
                     }
-                }, enabled: City.IsGovernor(from)));
+                }, enabled: City.IsGovernor(from)));*/
 
             list.Add(new SimpleContextMenuEntry(from, 1154031, m => // Open Trade Deal
             {
@@ -104,7 +109,7 @@ namespace Server.Engines.CityLoyalty
                 }
             }, enabled: City.IsGovernor(from)));
 
-            list.Add(new SimpleContextMenuEntry(from, 1154277, m => // Open Inventory WTF is this?
+            /*list.Add(new SimpleContextMenuEntry(from, 1154277, m => // Open Inventory WTF is this?
             {
                 if (m is PlayerMobile && City.IsGovernor(m))
                 {
@@ -149,7 +154,7 @@ namespace Server.Engines.CityLoyalty
                             }
                         });
                 }
-            }, enabled: City.IsGovernor(from)));
+            }, enabled: City.IsGovernor(from)));*/
 
             list.Add(new SimpleContextMenuEntry(from, 1154060, m => // Utilize Trade Deal
             {
@@ -157,41 +162,42 @@ namespace Server.Engines.CityLoyalty
             }, enabled: City.ActiveTradeDeal != TradeDeal.None));
 
             CityLoyaltyEntry entry = City.GetPlayerEntry<CityLoyaltyEntry>(from);
+		}
 
-            list.Add(new SimpleContextMenuEntry(from, 1154019, m => // Remove City Title
-            {
-                if (entry != null && entry.CustomTitle != null)
-                {
-                    entry.CustomTitle = null;
+		/*list.Add(new SimpleContextMenuEntry(from, 1154019, m => // Remove City Title
+		{
+			if (entry != null && entry.CustomTitle != null)
+			{
+				entry.CustomTitle = null;
 
-                    if(m is PlayerMobile)
-                        ((PlayerMobile)m).RemoveRewardTitle(1154017, true);
+				if(m is PlayerMobile)
+					((PlayerMobile)m).RemoveRewardTitle(1154017, true);
 
-                    m.SendMessage("City Title removed.");
-                }
-            }, enabled: entry != null && entry.CustomTitle != null));
+				m.SendMessage("City Title removed.");
+			}
+		}, enabled: entry != null && entry.CustomTitle != null));
 
-            // "Accept Office" entry intentionally omitted — governor system is disabled.
-        }
+		// "Accept Office" entry intentionally omitted — governor system is disabled.
+	}
 
-        public bool CheckLocation(Mobile m, BallotBox box, IPoint3D p)
-        {
-            Region r = Region.Find(new Point3D(p), this.Map);
+	public bool CheckLocation(Mobile m, BallotBox box, IPoint3D p)
+	{
+		Region r = Region.Find(new Point3D(p), this.Map);
 
-            if (!r.IsPartOf(City.Definition.Region))
-            {
-                m.SendMessage("You can only place a ballot box within the {0} city limits!", City.Definition.Name);
-                return false;
-            }
+		if (!r.IsPartOf(City.Definition.Region))
+		{
+			m.SendMessage("You can only place a ballot box within the {0} city limits!", City.Definition.Name);
+			return false;
+		}
 
-            if (!box.DropToWorld(new Point3D(p), this.Map))
-            {
-                m.SendMessage("You cannot place a ballot box there!");
-                return false;
-            }
+		if (!box.DropToWorld(new Point3D(p), this.Map))
+		{
+			m.SendMessage("You cannot place a ballot box there!");
+			return false;
+		}
 
-            return true;
-        }
+		return true;
+	}*/
 
 		public CityStone(Serial serial) : base(serial)
 		{
