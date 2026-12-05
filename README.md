@@ -77,7 +77,7 @@ A death-recovery framework that teleports ghosts to a retrieval stone, then lets
 
 ## ⚔️ Mercenaries
 
-Enhanced hireables (based on Jhelom Duelling Pit hireables) labelled **Legendary** on their tooltip. Hired from bank gold via context menu or saying `hire`.
+Enhanced hireables (based on Jhelom Duelling Pit hireables) labelled **Legendary** on their tooltip. Hired from bank gold via context menu.
 
 | Class | Title | Primary Skills (120) |
 |---|---|---|
