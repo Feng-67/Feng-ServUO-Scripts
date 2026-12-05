@@ -59,6 +59,4 @@ When a mercenary reaches 0 HP:
 
    * \[add HirePaladin
 
-   * \[add HireRangerArcher
-
-4. Say **"hire"** near them for the hire cost. Right-click the NPC and select **Hire** with sufficient funds to hire the Mercenary. 
+   * \[add HireRangerArcher 
