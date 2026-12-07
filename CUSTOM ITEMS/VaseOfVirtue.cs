@@ -16,7 +16,7 @@ namespace Server.Items
     public class VaseOfVirtue : Item
     {
         [Constructable]
-        public VaseOfVirtue() : base(0xB189)
+        public VaseOfVirtue() : base(0x9BC7)
         {
             Name = "Vase of Virtue";
             Weight = 1.0;

@@ -21,7 +21,7 @@ namespace Server.Items
         public List<Item> Stored => m_Stored;
 
         [Constructable]
-        public RefinementCabinet() : base(0xB2E7)
+        public RefinementCabinet() : base(0x0A9D)
         {
             Name = "Refinement Cabinet";
             Weight = 25.0;
