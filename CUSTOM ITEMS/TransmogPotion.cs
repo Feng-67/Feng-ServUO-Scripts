@@ -10,104 +10,122 @@ using Server.Mobiles;
 
 namespace Server.Items
 {
-    public class TransmogPotion : Item
-    {
-        [Constructable]
-        public TransmogPotion() : base(0x0EFF) // Bottle graphic
-        {
-            Name = "a Transmogrification Potion";
-            Hue = 1150;
-            LootType = LootType.Blessed;
-        }
+	public class TransmogPotion : Item
+	{
+		[Constructable]
+		public TransmogPotion() : base(0xA1E9) // Bottle graphic
+		{
+			Name = "a Transmogrification Potion";
+			Hue = 1645; // Deep red
+			LootType = LootType.Blessed;
+		}
 
-        public override void OnDoubleClick(Mobile from)
-        {
-            if (!IsChildOf(from.Backpack))
-            {
-                from.SendLocalizedMessage(1042001); // That must be in your pack for you to use it.
-                return;
-            }
+		// An item is equipable if it has a valid equipment layer.
+		private static bool IsEquipable(Item item)
+		{
+			return item != null && item.Layer != Layer.Invalid;
+		}
 
-            from.SendMessage("Target the Artifact or item you want to change the appearance of.");
-            from.Target = new InternalTarget(this);
-        }
+		public override void OnDoubleClick(Mobile from)
+		{
+			if (!IsChildOf(from.Backpack))
+			{
+				from.SendLocalizedMessage(1042001); // That must be in your pack for you to use it.
+				return;
+			}
 
-        private class InternalTarget : Target
-        {
-            private Item m_Potion;
+			from.SendMessage(0x22, "Target the equipable item whose appearance you want to change.");
+			from.Target = new InternalTarget(this);
+		}
 
-            public InternalTarget(Item potion) : base(1, false, TargetFlags.None)
-            {
-                m_Potion = potion;
-            }
+		private class InternalTarget : Target
+		{
+			private Item m_Potion;
 
-            protected override void OnTarget(Mobile from, object targeted)
-            {
-                if (targeted is Item targetItem)
-                {
-                    if (!targetItem.IsChildOf(from.Backpack) && targetItem.Parent != from)
-                    {
-                        from.SendMessage("The item must be in your backpack or equipped.");
-                        return;
-                    }
+			public InternalTarget(Item potion) : base(1, false, TargetFlags.None)
+			{
+				m_Potion = potion;
+			}
 
-                    from.SendMessage("Target the item you want it to look like.");
-                    from.Target = new VisualTarget(m_Potion, targetItem);
-                }
-                else
-                {
-                    from.SendMessage("That is not a valid item.");
-                }
-            }
-        }
+			protected override void OnTarget(Mobile from, object targeted)
+			{
+				if (targeted is Item targetItem)
+				{
+					if (!IsEquipable(targetItem))
+					{
+						from.SendMessage(0x22, "Only equipable items can be transmogrified. That item cannot be worn or wielded.");
+						return;
+					}
 
-        private class VisualTarget : Target
-        {
-            private Item m_Potion;
-            private Item m_StatItem;
+					if (!targetItem.IsChildOf(from.Backpack) && targetItem.Parent != from)
+					{
+						from.SendMessage(0x22, "That item must be in your backpack or equipped to be transmogrified.");
+						return;
+					}
 
-            public VisualTarget(Item potion, Item statItem) : base(1, false, TargetFlags.None)
-            {
-                m_Potion = potion;
-                m_StatItem = statItem;
-            }
+					from.SendMessage(0x22, "Now target the equipable item whose appearance you want to copy.");
+					from.Target = new VisualTarget(m_Potion, targetItem);
+				}
+				else
+				{
+					from.SendMessage(0x22, "You can only transmogrify an item.");
+				}
+			}
+		}
 
-            protected override void OnTarget(Mobile from, object targeted)
-            {
-                if (targeted is Item visualItem)
-                {
-                    if (m_StatItem == visualItem)
-                    {
-                        from.SendMessage("You cannot transmog an item into itself.");
-                        return;
-                    }
+		private class VisualTarget : Target
+		{
+			private Item m_Potion;
+			private Item m_StatItem;
 
-                    bool statIsTwoHanded = (m_StatItem is BaseWeapon && ((BaseWeapon)m_StatItem).Layer == Layer.TwoHanded);
-                    bool visualIsTwoHanded = (visualItem is BaseWeapon && ((BaseWeapon)visualItem).Layer == Layer.TwoHanded);
+			public VisualTarget(Item potion, Item statItem) : base(1, false, TargetFlags.None)
+			{
+				m_Potion = potion;
+				m_StatItem = statItem;
+			}
 
-                    if (statIsTwoHanded != visualIsTwoHanded)
-                    {
-                        from.SendMessage("You cannot transmog a one-handed item into a two-handed item (or vice versa).");
-                        return;
-                    }
+			protected override void OnTarget(Mobile from, object targeted)
+			{
+				if (targeted is Item visualItem)
+				{
+					if (!IsEquipable(visualItem))
+					{
+						from.SendMessage(0x22, "Only equipable items can be copied. That item cannot be worn or wielded.");
+						return;
+					}
 
-                    m_StatItem.ItemID = visualItem.ItemID;
+					if (m_StatItem == visualItem)
+					{
+						from.SendMessage(0x22, "You cannot copy an item's appearance onto itself. Choose a different item.");
+						return;
+					}
 
-                    from.FixedParticles(0x373A, 10, 15, 5012, EffectLayer.Waist);
-                    from.PlaySound(0x1F2); 
-                    from.SendMessage("The item's appearance has been transformed!");
-                    
-                    m_Potion.Delete(); 
-                }
-                else
-                {
-                    from.SendMessage("That is not a valid item.");
-                }
-            }
-        }
+					bool statIsTwoHanded = (m_StatItem is BaseWeapon && ((BaseWeapon)m_StatItem).Layer == Layer.TwoHanded);
+					bool visualIsTwoHanded = (visualItem is BaseWeapon && ((BaseWeapon)visualItem).Layer == Layer.TwoHanded);
 
-        public TransmogPotion(Serial serial) : base(serial) { }
-        public override void Serialize(GenericWriter writer) { base.Serialize(writer); writer.Write(0); }
-        public override void Deserialize(GenericReader reader) { base.Deserialize(reader); reader.ReadInt(); }
-    }
+					if (statIsTwoHanded != visualIsTwoHanded)
+					{
+						from.SendMessage(0x22, "A one-handed item cannot copy a two-handed item's appearance, or vice versa. Choose an item that matches.");
+						return;
+					}
+
+					m_StatItem.ItemID = visualItem.ItemID;
+
+					from.FixedParticles(0x373A, 10, 15, 5012, EffectLayer.Waist);
+					from.PlaySound(0x210);
+					from.SendMessage(0x22, "Your item's appearance has been successfully transformed!");
+
+					m_Potion.Delete();
+				}
+				else
+				{
+					from.SendMessage(0x22, "You can only copy the appearance of an item.");
+				}
+			}
+		}
+
+		public TransmogPotion(Serial serial) : base(serial) { }
+		public override void Serialize(GenericWriter writer) { base.Serialize(writer); writer.Write(0); }
+		public override void Deserialize(GenericReader reader) { base.Deserialize(reader); reader.ReadInt(); }
+	}
 }
