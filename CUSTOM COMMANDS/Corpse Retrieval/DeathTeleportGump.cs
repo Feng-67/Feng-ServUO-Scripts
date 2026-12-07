@@ -16,10 +16,12 @@ public class DeathTeleportGump : Gump
     {
         m_Mobile = mobile;
 
-        AddPage(0);
-        AddBackground(0, 0, 300, 150, 9270);
+		AddPage(0);
+		AddBackground(0, 0, 300, 150, 9200);
+		AddImageTiled(10, 10, 280, 130, 2624);
+		AddAlphaRegion(10, 10, 280, 130);
 
-        AddHtml(10, 20, 280, 60, "<center><basefont color=\"#FFFFFF\">Would you like to travel to the Corpse Retrieval Stone?</basefont></center>", false, false);
+		AddHtml(10, 20, 280, 60, "<center><basefont color=\"#FFFFFF\">Would you like to travel to the Corpse Retrieval Stone?</basefont></center>", false, false);
 
         AddButton(50, 100, 247, 248, 1, GumpButtonType.Reply, 0); // OK
         AddButton(180, 100, 241, 242, 0, GumpButtonType.Reply, 0); // Cancel

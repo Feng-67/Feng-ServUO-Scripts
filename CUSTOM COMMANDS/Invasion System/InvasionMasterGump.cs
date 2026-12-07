@@ -26,12 +26,13 @@ namespace Server.Customs.Invasion_System
             Disposable = true;
             Dragable  = true;
 
-            AddPage(0);
-            AddBackground(0, 0, 780, 700, 9270);
-            AddAlphaRegion(10, 10, 760, 680);
+			AddPage(0);
+			AddBackground(0, 0, 780, 700, 9200);
+			AddImageTiled(10, 10, 760, 680, 2624);
+			AddAlphaRegion(10, 10, 760, 680);
 
-            // --- HEADER ---
-            AddHtml(10, 20, 760, 25,
+			// --- HEADER ---
+			AddHtml(10, 20, 760, 25,
                 "<CENTER><BASEFONT COLOR=#FFD700>INVASION MASTER CONTROL</BASEFONT></CENTER>",
                 false, false);
 

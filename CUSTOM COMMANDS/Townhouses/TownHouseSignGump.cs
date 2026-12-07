@@ -84,11 +84,12 @@ namespace Server.Custom.TownHouses
             Dragable = true;
             Resizable = false;
 
-            AddPage(0);
-            AddBackground(0, 0, 600, 520, 9270);
-            AddAlphaRegion(10, 10, 580, 500);
+			AddPage(0);
+			AddBackground(0, 0, 600, 520, 9200);
+			AddImageTiled(10, 10, 580, 500, 2624);
+			AddAlphaRegion(10, 10, 580, 500);
 
-            AddHtml(10, 20, 580, 25, "<CENTER><BASEFONT COLOR=#FFD700>TOWN HOUSE PROPERTY</BASEFONT></CENTER>", false, false);
+			AddHtml(10, 20, 580, 25, "<CENTER><BASEFONT COLOR=#FFD700>TOWN HOUSE PROPERTY</BASEFONT></CENTER>", false, false);
             AddImageTiled(20, 45, 560, 2, 96);
 
             switch (m_Page)
