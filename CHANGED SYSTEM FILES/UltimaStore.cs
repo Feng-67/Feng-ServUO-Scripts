@@ -131,7 +131,7 @@ namespace Server.Engines.UOStore
 
             // Format: Type, NameCliloc, DescCliloc, ItemID, Hue, TooltipCliloc, Price, Category
 
-            Register<TransmogPotion>(1159501, 1159501, 0x0EFF, 0, 1150, 100, cat);
+            Register<TransmogPotion>(1159501, 1159501, 0xA1E9, 0, 1150, 100, cat);
             Register<PetBondingPotion>(1152921, 1156678, 0, 0x9CBC, 0, 175, cat);
             Register<ElixirOfRebirth>(1112762, 1112762, 0x24E2, 0x48E, 1112762, 25, cat);
             Register<PetLeash>("Pet Leash", 0, 0x1374, 1153, 1153, 200, cat);
@@ -160,7 +160,7 @@ namespace Server.Engines.UOStore
             Register<StygianAbyssStorageChest>("Stygian Abyss Storage Chest", 0, 0xE7C, 0, 0, 250, cat);
             Register<HighSeasStorageChest>("High Seas Storage Chest", 0, 0xE7C, 0, 0, 250, cat);
             Register<DyeStorageChest>("Dye Storage Chest", 0, 0xE7C, 0, 0, 250, cat);
-            Register<RefinementCabinet>("Refinement Cabinet", 0, 0xB2E7, 0, 0, 250, cat);
+            Register<RefinementCabinet>("Refinement Cabinet", 0, 0x0A9D, 0, 0, 250, cat);
 
             Register<DavyJonesPoker>("Davy Jones' Iron Poker", 1041088, 0xF62, 2122, 1315, 50, cat);
             Register<ManaDraught>("Mana Draught", 1094938, 0xFFB, 0x48A, 0, 250, cat);
