@@ -14,7 +14,7 @@
 
 **Player Workflow**  
 - Player dies or logs in as a ghost.  
-- `DeathTeleportGump` prompts the player (can be reopened via `[Rez`).  
+- `DeathTeleportGump` prompts the player (can be reopened via `[Rezstone`).  
 - Player selects CONTINUE to teleport to the stone at 3471, 2601, 10 in Trammel.  
 - An automatic resurrection prompt is offered upon arrival.  
 - Player double-clicks the stone to open `CorpseRetrievalGump`.  
@@ -22,14 +22,14 @@
 - Corpse gold is destroyed, corpse is teleported to the player, and items are automatically re-equipped and restored.  
 
 **Commands & Configuration**  
-- **Command `[Rez`:** Reopens the `DeathTeleportGump` prompt for players who are currently dead.  
+- **Command `[Rezstone`:** Reopens the `DeathTeleportGump` prompt for players who are currently dead.  
 - **Retrieval Fee:** Set to 15,000 Gold in `CorpseRetrievalStone.cs` (`_totalCost`), deducted from Backpack or Bank.  
 - **Teleport Location:** Set to (3471, 2601, 10) in Trammel within `DeathTeleportGump.cs` (`OnResponse`).  
 - **Resurrect Range:** Set to 3 tiles in `CorpseRetrievalStone.cs` (`ResurrectRange`) for triggering resurrection.  
 
 **File Architecture**  
 - **`CorpseRetrievalStone.cs`:** Contains `ResurrectHelper`, `CorpseRetrievalStoneWest`, `CorpseRetrievalStoneNorth`, recursive gold deletion, bank payment handler, and `CorpseRetrievalStoneGump`.  
-- **`DeathTeleportCommand.cs`:** Registers the `[Rez` command for players.  
+- **`DeathTeleportCommand.cs`:** Registers the `[Rezstone` command for players.  
 - **`DeathTeleportGump.cs`:** Renders the teleport prompt and executes the map transfer.  
 
 **Technical Details**  
