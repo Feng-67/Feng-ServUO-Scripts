@@ -12,13 +12,13 @@ Drop-in custom scripts and systems for ServUO Publish 58.
 
 | System | Summary |
 |---|---|
-| **Corpse Retrieval** | Ghosts teleport to a stone and pay 15K gold to pull their corpse from anywhere. `[Rez` reopens the prompt. |
+| **Corpse Retrieval** | Ghosts teleport to a stone and pay 15K gold to pull their carried items from anywhere, destroying all corpse gold |
 | **MyStats Dashboard** | `[mystats` — one-window character sheet: attributes, resists, combat, magic, skills. |
-| **Free Skills** | 19 skills gain without counting toward the 720 cap. |
+| **Free Skills** | 19 skills gain without counting toward the 720 cap. Works with Soulstones, NPC training. |
 | **Mercenaries** | Legendary hireables (Fighter, Paladin, Archer) from bank gold. Bonded, 4 control slots, self-recovering. |
-| **Pets & Taming** | Three pet tiers (Companions, Legendary, Named), a full Animal Lore training dashboard, and a pet shrink system. |
+| **Pets & Taming** | Three pet tiers (Companions, Legendary, Named), a single-page Animal Lore training dashboard, and a pet shrink system. |
 | **Townhouses** | Turn any static building into a purchasable player home with regions, access lists, and lockdowns. |
-| **Virtual Storage** | Iron chests that store items virtually by type and count, with paged withdraw. |
+| **Virtual Storage** | Iron chests that store bulk resources virtually by type and count, saving server item counts. |
 
 ---
 
