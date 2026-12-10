@@ -1,5 +1,5 @@
 **Custom Companion, Legendary & Named Pets**  
-A pet collection for ServUO. This pack adds three distinct tiers of pets to your shard: store purchasable **Companions**, wilderness **Legendary** variants of familiar creatures, and unique **Named** creatures not ordinarily spawned in the world.  
+A pet collection for ServUO. This pack adds three distinct tiers of pets to your shard: store purchasable **Companions**, wilderness **Legendary** variants of familiar creatures, and unique **Named** creatures not ordinarily spawned in the world. Also included are New Legacy Clydesdale variants and War Mounts - adding three more alternatives to the Swamp Dragon.
 
 All three tiers are fully trainable through the pet training system (included in Training Definitions) — players can train them through the Animal Lore gump just like any other tamable creature.  
   
@@ -82,13 +82,12 @@ Seventeen high-end, prestige pets. Each is a unique creature with its own theme,
 | **Black Unicorn** |  Corrupted fey |  
 | **Bone Cat** |  Undead feline |  
 | **Capybara** |  Giant rodent |  
-| **Dread Hound** |  Infernal canine |  
-| **Ancient Hound** |  Mythic hound |  
+| **Dread Hound** |  Infernal canine |   
 | **Dread Steed** |  Demonic mount |  
-| **Dread Wolf** |  Samurai dire wolf |  
+| **Dread Wolf** |  Giant wolf |  
 | **Frost Mite Mount** |  Icy insectoid |  
-| **Juvenile Manticore** |  Draconic beast |  
-| **Juvenile Umbrascale** |  Shadow drake |  
+| **Juvenile Manticore** |  Mythic beast |  
+| **Juvenile Umbrascale** |  Draconic beast |  
 | **Kuraku Dread** |  Dinosaur lord |  
 | **Moldering Ursine** |  Undead bear |  
 | **Moon Tail** |  Celestial creature |  
