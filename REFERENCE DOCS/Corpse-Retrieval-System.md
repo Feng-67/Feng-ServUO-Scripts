@@ -6,20 +6,23 @@
 
 **Key Features**  
 - **Automated Death Teleport:** Dead players logging in are presented with a prompt to teleport to the Corpse Retrieval Stone.  
-- **On-Demand Gump Access:** Players can reopen the teleport prompt while dead using the `[Rez` command.  
+- **On-Demand Gump Access:** Players can reopen the teleport prompt while dead using the `[Rezstone` command.  
 - **Proximity Resurrection:** Ghosts approaching or double-clicking the retrieval stone are offered resurrection.  
 - **Smart Equipment Restoration:** Retrieving a corpse teleports it to the player and triggers `Corpse.Open()`, re-equipping worn gear and restoring backpack slots.  
 - **Gold Penalty & Fee:** Charges a 15,000 Gold fee (drawn from Backpack, Bank, or Bank Box) and destroys gold carried inside the corpse.  
-- **Side-Effect-Free Cancellation:** Gold destruction and fee processing occur only upon payment confirmation.  
+- **Side-Effect-Free Cancellation:** Gold destruction and fee processing occur only upon payment confirmation.
+- **Corpse Retrieval Stone placement:** [add CorpseRetrievalStoneNorth or CorpseRetrievalStoneWest at New Haven position X:3467 Y:2602 Z:11
 
 **Player Workflow**  
-- Player dies or logs in as a ghost.  
+- Player dies.  
 - `DeathTeleportGump` prompts the player (can be reopened via `[Rezstone`).  
 - Player selects CONTINUE to teleport to the stone at 3471, 2601, 10 in Trammel.  
-- An automatic resurrection prompt is offered upon arrival.  
+- Player moves towards Corpse Retrieval Stone and an automatic standard resurrection prompt is offered.
+- Player resurrects.
 - Player double-clicks the stone to open `CorpseRetrievalGump`.  
 - Player confirms the 15,000 Gold fee.  
-- Corpse gold is destroyed, corpse is teleported to the player, and items are automatically re-equipped and restored.  
+- Corpse gold is destroyed, corpse is teleported to the player, and items are automatically re-equipped and restored.
+- If the corpse has expired, a message nothing to retrieve is provided.  
 
 **Commands & Configuration**  
 - **Command `[Rezstone`:** Reopens the `DeathTeleportGump` prompt for players who are currently dead.  
