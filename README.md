@@ -1,10 +1,6 @@
-## Custom ServUO — Publish 58
-
-Drop-in custom scripts and systems for ServUO Publish 58.
+## Custom ServUO Scripts — Publish 58
 
 **Some stock files are replaced.** Back these up before deploying.
-
-**Compatibility:** ServUO Publish 58
 
 ---
 
