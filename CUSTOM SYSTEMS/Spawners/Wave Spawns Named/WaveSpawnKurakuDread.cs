@@ -45,7 +45,7 @@ namespace Server.Items
 
                 // Wave 2
                 BuildWave(
-                    (typeof(SabertoothedTiger), 20)),
+                    (typeof(SabreToothedTiger), 20)),
 
                 // Wave 3
                 BuildWave(

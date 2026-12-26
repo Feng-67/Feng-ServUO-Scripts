@@ -131,7 +131,7 @@ namespace Server.Engines.UOStore
 
             // Format: Type, NameCliloc, DescCliloc, ItemID, Hue, TooltipCliloc, Price, Category
 
-            Register<TransmogPotion>(1159501, 1159501, 0xA1E9, 0, 1150, 100, cat);
+            Register<TransmogPotion>(1159501, 1159501, 0xA1E9, 1645, 1150, 100, cat);
             Register<PetBondingPotion>(1152921, 1156678, 0, 0x9CBC, 0, 175, cat);
             Register<ElixirOfRebirth>(1112762, 1112762, 0x24E2, 0x48E, 1112762, 25, cat);
             Register<PetLeash>("Pet Leash", 0, 0x1374, 1153, 1153, 200, cat);
@@ -141,10 +141,12 @@ namespace Server.Engines.UOStore
             Register<FullMagerySpellbook>("Magery Spellbook", 0, 0xEFA, 0, 0, 10, cat);
             Register<FullNecroSpellbook>("Necromany Spellbook", 0, 0x2253, 0, 0, 10, cat);
             Register<FullMysticBook>("Mysticism Spellbook", 0, 0x2D9D, 0, 0, 10, cat);
-            Register<MasteriesBookFull>("Masteries Spellbook", 0, 0x2252, 0, 0, 20, cat);
-            Register<CitiesOfBritannia>("Cites of Britannia", 0, 0x9C16, 1154, 0, 50, cat);
+			Register<FullSpellweavingSpellbook>("Spellweaving Spellbook", 0, 0x2D50, 0, 0, 40, cat);
+			Register<BookOfMasteries>("Book of Masteries", 0, 0x2252, 0, 0, 20, cat);
+            
+			Register<CitiesOfBritannia>("Cites of Britannia", 0, 0x9C16, 1154, 0, 50, cat);
             Register<RunicAtlasExceptional>("Runic Atlas", 0, 0x9C16, 0, 0, 20, cat);
-            Register<SpellweavingBookFull>("Spellweaving Spellbook", 0, 0x2D50, 0, 0, 40, cat);
+            
             Register<PowerScrollBook>("Power Scroll Book", 1155684, 0x9A95, 1153, 1153, 500, cat);
             Register<MarkRuneStone>("Mark Rune", 0, 0x1F14, 0x481, 0, 100, cat);
             Register<LargeBODBox>("Large BOD Deed Box", 0, 0x9AA, 0, 0, 200, cat);
