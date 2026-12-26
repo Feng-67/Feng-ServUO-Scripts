@@ -1,0 +1,9 @@
+Training skills from NPC's may crash the server caused by cliloc issues.
+
+Options are to use an older game client, or use an updated client and replace Cliloc.enu with an older version:
+
+Extract Cliloc.enu from a client version 7.0.102.3 or earlier and place it in the server data directory.
+
+Client 7.0.102.3 is the last version before the Cliloc compression format change.
+
+Starting from 7.0.104, the compressed Cliloc format was introduced, which ServUO 58 cannot read.
