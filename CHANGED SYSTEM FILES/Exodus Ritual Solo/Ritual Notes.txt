@@ -1,0 +1,1 @@
+Allows starting the Exodus Ritual by a solo player following the same steps, retaining the party option if completed by a group.
