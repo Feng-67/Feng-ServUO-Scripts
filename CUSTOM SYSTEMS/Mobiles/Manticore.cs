@@ -11,7 +11,7 @@ using Server.Items;
 namespace Server.Mobiles
 {
     [CorpseName("a manticore corpse")]
-    public class Manticore : BaseMount
+    public class Manticore : BaseCreature
     {
         [Constructable]
         public Manticore() : this("a manticore")
@@ -101,7 +101,14 @@ namespace Server.Mobiles
         {
         }
 
-        public override void Serialize(GenericWriter writer)
+		public override void GenerateLoot()
+		{
+			AddLoot(LootPack.Average);
+
+			PackGold(1000);
+		}
+
+		public override void Serialize(GenericWriter writer)
         {
             base.Serialize(writer);
             writer.Write((int)0);
