@@ -11,7 +11,7 @@ using Server.Items;
 namespace Server.Mobiles
 {
     [CorpseName("a manticore corpse")]
-    public class Manticore : BaseCreature
+    public class Manticore : BaseMount
     {
         [Constructable]
         public Manticore() : this("a manticore")
