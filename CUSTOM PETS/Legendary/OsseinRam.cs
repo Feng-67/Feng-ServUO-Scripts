@@ -71,7 +71,7 @@ namespace Server.Mobiles
         {
             base.OnBeforeSpawn(location, map);
 
-            if (Utility.RandomDouble() < 0.10)
+            if (Utility.RandomDouble() < 0.03)
             {
                 ConvertToLegendary();
             }

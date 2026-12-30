@@ -66,9 +66,8 @@ namespace Server.Mobiles
         public override void OnBeforeSpawn(Point3D location, Map map)
         {
             base.OnBeforeSpawn(location, map);
-
-            // 10% chance a Legendary version spawns, equally split across 3 variants
-            if (Utility.RandomDouble() < 0.15)
+                        
+            if (Utility.RandomDouble() < 0.06)
             {
                 switch (Utility.Random(3))
                 {

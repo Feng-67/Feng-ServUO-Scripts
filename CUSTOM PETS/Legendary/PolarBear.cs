@@ -62,7 +62,7 @@ namespace Server.Mobiles
 
             if (map == Map.Tokuno && IsInWinterSpur(location.X, location.Y))
             {
-                if (Utility.RandomDouble() < 0.10)
+                if (Utility.RandomDouble() < 0.03)
                 {
                     ConvertToLegendary();
                 }

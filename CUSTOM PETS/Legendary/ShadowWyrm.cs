@@ -70,8 +70,8 @@ namespace Server.Mobiles
         {
             base.OnBeforeSpawn(location, map);
 
-            // 10% chance Legendary version spawns
-            if (Utility.RandomDouble() < 0.10)
+            // 3% chance Legendary version spawns
+            if (Utility.RandomDouble() < 0.03)
             {
                 ConvertToLegendary();
             }
