@@ -19,7 +19,7 @@ namespace Server.Engines.Points
 		public override TextDefinition Name => new TextDefinition("Wrangler's Exchange");
 		public override bool AutoAdd => true;
 		public override double MaxPoints => double.MaxValue;
-		public override bool ShowOnLoyaltyGump => false;
+		public override bool ShowOnLoyaltyGump => true;
 
 		public static int GetPointsForShrinkItem(ShrinkItem item)
 		{
