@@ -31,11 +31,11 @@ namespace Server.Items
         {
             return new Type[][]
             {
-                BuildWave((typeof(Wyvern), 30)),
-                BuildWave((typeof(Drake), 20)),
-                BuildWave((typeof(Dragon), 20)),
-                BuildWave((typeof(WhiteWyrm), 20)),
-                BuildWave((typeof(ShadowWyrm), 10))
+                BuildWave((typeof(Wyvern), 10)),
+                BuildWave((typeof(Drake), 10)),
+                BuildWave((typeof(Dragon), 5)),
+                BuildWave((typeof(WhiteWyrm), 2)),
+                BuildWave((typeof(ShadowWyrm), 1))
             };
         }
 
