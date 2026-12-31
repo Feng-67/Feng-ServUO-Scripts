@@ -49,6 +49,9 @@ namespace Server.Mobiles
             SetSkill(SkillName.Necromancy, 20.0);
             SetSkill(SkillName.SpiritSpeak, 20.0);
 
+            Fame = 10000;
+            Karma = -10000;
+
             Tamable = true;
             ControlSlots = 2;
             MinTameSkill = 72.0;
