@@ -285,12 +285,12 @@ namespace Server.Items
                 }
                 else if (targeted is Item && CheckUse(m_Decorator, from))
                 {
-                    TownHouseController th;
-                    bool inTownHouse = InHouseOrTownHouse(from, out th);
-                    BaseHouse house = inTownHouse ? null : BaseHouse.FindHouseAt(from);
-                    Item item = (Item)targeted;
+					TownHouseController th = GetTownHouse(from);
+					bool inTownHouse = (th != null);
+					BaseHouse house = inTownHouse ? null : BaseHouse.FindHouseAt(from);
+					Item item = (Item)targeted;
 
-                    bool isDecorableComponent = false;
+					bool isDecorableComponent = false;
 
                     if (m_Decorator.Command == DecorateCommand.Turn && IsKingsCollection(item))
                     {
