@@ -40,7 +40,7 @@ namespace Server.Gumps
         private readonly List<string> m_AllCommands = new List<string>
 {
     // Admin Commands
-    "props", "dupe", "delete", "unhide", "tele", "skills", "area remove", "kill", "move", "save", "townhouses",
+    "props", "dupe", "delete", "unhide", "tame", "tele", "skills", "area remove", "kill", "move", "save", "townhouses",
     "set movable false", "set movable true", "addsovs 1000", "addsovs -1000", "AdminBank 2000000", "AdminBank -2000000",
         
     // Player Commands
