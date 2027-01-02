@@ -79,7 +79,7 @@ namespace Server.Items
             Name    = "Wave Spawn: Kuraku Dread";
             Movable = false;
             Visible = false;
-            //StartProximityTimer();
+            StartProximityTimer();
         }
 
         public WaveSpawnKurakuDread(Serial serial) : base(serial) { }

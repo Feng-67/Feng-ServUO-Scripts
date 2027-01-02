@@ -79,7 +79,7 @@ namespace Server.Items
             Name    = "Wave Spawn: Uber Turkey";
             Movable = false;
             Visible = false;
-            //StartProximityTimer();
+            StartProximityTimer();
         }
 
         public WaveSpawnUberTurkey(Serial serial) : base(serial) { }

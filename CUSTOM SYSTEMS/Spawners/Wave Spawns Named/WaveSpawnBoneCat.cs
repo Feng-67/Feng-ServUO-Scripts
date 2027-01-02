@@ -79,7 +79,7 @@ namespace Server.Items
             Name    = "Wave Spawn: Bone Cat";
             Movable = false;
             Visible = false;
-            //StartProximityTimer();
+            StartProximityTimer();
         }
 
         public WaveSpawnBoneCat(Serial serial) : base(serial) { }

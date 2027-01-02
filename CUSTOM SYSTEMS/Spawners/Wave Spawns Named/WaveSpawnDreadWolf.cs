@@ -79,7 +79,7 @@ namespace Server.Items
             Name    = "Wave Spawn: Dread Wolf";
             Movable = false;
             Visible = false;
-            //StartProximityTimer();
+            StartProximityTimer();
         }
 
         public WaveSpawnDreadWolf(Serial serial) : base(serial) { }

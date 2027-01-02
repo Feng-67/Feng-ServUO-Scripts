@@ -79,7 +79,7 @@ namespace Server.Items
             Name    = "Wave Spawn: Frost Mite Mount";
             Movable = false;
             Visible = false;
-            //StartProximityTimer();
+            StartProximityTimer();
         }
 
         public WaveSpawnFrostMiteMount(Serial serial) : base(serial) { }

@@ -79,7 +79,7 @@ namespace Server.Items
             Name    = "Wave Spawn: Capybara";
             Movable = false;
             Visible = false;
-            //StartProximityTimer();
+            StartProximityTimer();
         }
 
         public WaveSpawnCapybara(Serial serial) : base(serial) { }

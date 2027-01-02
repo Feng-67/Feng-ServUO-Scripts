@@ -71,7 +71,7 @@ namespace Server.Items
             Name    = "Wave Spawn: Spritelight Forager";
             Movable = false;
             Visible = false;
-            //StartProximityTimer();
+            StartProximityTimer();
         }
 
         public WaveSpawnSpritelightForager(Serial serial) : base(serial) { }

@@ -79,7 +79,7 @@ namespace Server.Items
             Name    = "Wave Spawn: Moon Tail";
             Movable = false;
             Visible = false;
-            //StartProximityTimer();
+            StartProximityTimer();
         }
 
         public WaveSpawnMoonTail(Serial serial) : base(serial) { }

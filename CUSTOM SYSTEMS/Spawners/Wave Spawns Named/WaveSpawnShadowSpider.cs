@@ -79,7 +79,7 @@ namespace Server.Items
             Name    = "Wave Spawn: Shadow Spider";
             Movable = false;
             Visible = false;
-            //StartProximityTimer();
+            StartProximityTimer();
         }
 
         public WaveSpawnShadowSpider(Serial serial) : base(serial) { }

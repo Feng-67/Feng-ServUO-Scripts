@@ -71,7 +71,7 @@ namespace Server.Items
             Name    = "Wave Spawn: Flame of Kindlehart";
             Movable = false;
             Visible = false;
-            //StartProximityTimer();
+            StartProximityTimer();
         }
 
         public WaveSpawnFlameOfKindlehart(Serial serial) : base(serial) { }

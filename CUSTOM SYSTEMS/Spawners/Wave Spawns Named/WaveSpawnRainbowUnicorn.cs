@@ -88,7 +88,7 @@ namespace Server.Items
             Name    = "Wave Spawn: Good Unicorn";
             Movable = false;
             Visible = false;
-            //StartProximityTimer();
+            StartProximityTimer();
         }
 
         public WaveSpawnRainbowUnicorn(Serial serial) : base(serial) { }

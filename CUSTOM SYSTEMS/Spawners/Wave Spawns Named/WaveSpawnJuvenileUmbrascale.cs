@@ -79,7 +79,7 @@ namespace Server.Items
             Name    = "Wave Spawn: Juvenile Umbrascale";
             Movable = false;
             Visible = false;
-            //StartProximityTimer();
+            StartProximityTimer();
         }
 
         public WaveSpawnJuvenileUmbrascale(Serial serial) : base(serial) { }
